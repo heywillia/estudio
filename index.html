@@ -202,6 +202,10 @@ footer :focus-visible{outline-color:var(--papel)}
           <span class="rot" id="pide">2 · Marcá lo que encontrás</span>
           <div class="marcas" id="marcas" role="group" aria-labelledby="pide"></div>
         </div>
+        <div class="paso2">
+          <span class="rot" id="pide3">3 · Tu empresa es</span>
+          <div class="marcas" id="tam" role="group" aria-labelledby="pide3"></div>
+        </div>
         <div class="res" aria-live="polite"><p id="frase"></p><a class="btn primario" id="enviar" href="https://wa.me/5491149356044" target="_blank" rel="noopener">Pedir mi diagnóstico <span aria-hidden="true">→</span></a></div>
       </div>
     </div>
@@ -233,7 +237,7 @@ footer :focus-visible{outline-color:var(--papel)}
   <ol class="pasos">
     <li><b>Miramos tu marca como la ve un cliente.</b></li>
     <li><b>Te mandamos por escrito lo que vimos.</b></li>
-    <li><b>Si coincide con lo que ves vos, nos juntamos.</b></li>
+    <li><b>Si coincide, nos juntamos y armamos una propuesta a la medida de tu empresa.</b></li>
   </ol>
   <p class="equipo">Dirige Guille, con más de diez años en marcas. Trabaja con un equipo de diseño, redes, foto, video y web. Hablás siempre con la misma persona.</p>
 </section>
@@ -296,14 +300,17 @@ footer :focus-visible{outline-color:var(--papel)}
     $('frase').textContent=f;
     var m='Hola Guille'+(quien?', soy de '+quien:'')+'. ';
     if(n) m+='Hice la prueba del cartel y marqué: '+marcadas.map(function(i){return OPC[i][1]}).join('; ')+'. ';
+    if(tam>-1) m+='Somos '+TAM[tam][1]+'. ';
     m+='Me interesa el diagnóstico.';
     var u='https://wa.me/5491149356044?text='+encodeURIComponent(m);
     $('enviar').href=u; $('enviar2').href=u; $('enviar').hidden=nada;
   }
-  function boton(t,fn){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=function(){toco=true;fn();estado();pintar()};$('marcas').appendChild(b);return b}
+  var TAM=[['Emprendimiento','un emprendimiento'],['Pyme','una pyme'],['Empresa con varias sedes','una empresa con varias sedes']], tam=-1;
+  function boton(t,fn,donde){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=function(){toco=true;fn();estado();pintar()};$(donde||'marcas').appendChild(b);return b}
+  var bt=TAM.map(function(o,i){return boton(o[0],function(){tam=tam===i?-1:i},'tam')});
   var bs=OPC.map(function(o,i){return boton(o[0],function(){nada=false;var p=marcadas.indexOf(i);p>-1?marcadas.splice(p,1):marcadas.push(i);marcadas.sort()})});
   var bn=boton('Nada de esto',function(){nada=!nada;if(nada)marcadas=[]});
-  function estado(){bs.forEach(function(b,i){b.setAttribute('aria-pressed',marcadas.indexOf(i)>-1)});bn.setAttribute('aria-pressed',nada)}
+  function estado(){bs.forEach(function(b,i){b.setAttribute('aria-pressed',marcadas.indexOf(i)>-1)});bn.setAttribute('aria-pressed',nada);bt.forEach(function(b,i){b.setAttribute('aria-pressed',tam===i)})}
 
   // Un link como /estudio/#Gromanti abre con el nombre ya escrito.
   var secciones=['top','prueba','trabajos','como'];
