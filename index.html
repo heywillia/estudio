@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--PAGINA-->
+<title>Willia Estudio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Tu empresa ya hizo lo difícil. Falta que se vea. Marca, contenido, foto, video y web, con una sola persona a cargo.">
+<link rel="canonical" href="https://heywillia.github.io/estudio/">
+<meta property="og:title" content="Tu empresa ya hizo lo difícil. Falta que se vea.">
+<meta property="og:description" content="Escribí el nombre de tu empresa y mirá cómo está el cartel.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://heywillia.github.io/estudio/">
+<meta property="og:image" content="https://heywillia.github.io/estudio/img/portada.jpg">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="willia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F1EC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* Mismo sistema que heywillia.github.io: fondo crema, píldoras de vidrio, tarjetas redondeadas, acento terracota.
+   Lo propio de esta página: un cartel luminoso que se apaga según lo que encontrás. */
+:root{
+  --papel:#F4F1EC; --tinta:#16130F; --texto:#3A352E; --texto-2:#2A2620; --gris:#6B655D;
+  --acento:#DA916A; --acento-txt:#8F5A3F; --banda:#ECE5D8; --vidrio:rgba(255,255,255,.55);
+  --luz:#FFEBDA; --apagada:#3A332B;
+  --sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--tinta);color:var(--papel)}
+img{display:block;max-width:100%}
+a{color:var(--tinta);text-decoration:none;transition:color .2s}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px;border-radius:8px}
+.ancho{max-width:1320px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.ancho{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}}
+
+/* Nav */
+.navw{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));z-index:50;display:flex;justify-content:center;padding:0 20px}
+nav{display:flex;align-items:center;gap:clamp(12px,3vw,32px);padding:10px 10px 10px 24px;background:rgba(255,255,255,.55);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-radius:999px;border:1px solid rgba(255,255,255,.65);box-shadow:0 14px 40px rgba(22,19,15,.12),inset 0 1px 0 rgba(255,255,255,.7);max-width:100%}
+nav .logo{font-weight:700;font-size:15px;letter-spacing:-.01em}
+nav .links{display:flex;gap:4px;font-size:13px;font-weight:500}
+nav .links a{padding:8px 14px;border-radius:999px;color:#6E6760}
+nav .links a:hover{background:rgba(22,19,15,.07);color:var(--tinta)}
+nav .pill{padding:9px 18px;border-radius:999px;background:var(--tinta);color:var(--papel);font-size:13px;font-weight:600}
+nav .pill:hover{background:var(--acento);color:var(--tinta)}
+@media (max-width:560px){nav .links{display:none}nav{gap:14px}}
+
+/* Piezas comunes */
+.ceja{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acento-txt);font-weight:600}
+.ceja .raya{width:28px;height:1px;background:var(--acento);opacity:.6}
+.ceja .gris{color:var(--gris);font-weight:500}
+h1{font-weight:700;font-size:clamp(38px,5.4vw,84px);line-height:1;letter-spacing:-.03em;margin-top:26px;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(30px,5vw,60px);line-height:1.05;letter-spacing:-.025em;margin-top:18px;text-wrap:balance}
+.bajada{font-size:18px;line-height:1.65;color:var(--texto);margin-top:20px;max-width:620px;text-wrap:pretty}
+.btns{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:600;border:1px solid rgba(22,19,15,.14);background:rgba(255,255,255,.6);color:var(--tinta);transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--tinta);color:var(--papel)}
+.btn.primario{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.btn.primario:hover{background:var(--acento);color:var(--tinta);border-color:var(--acento)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.chips span{font-size:13px;color:#6E6760;padding:8px 16px;border-radius:999px;border:1px solid rgba(22,19,15,.12)}
+section{scroll-margin-top:100px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:stretch;padding-block:clamp(56px,8vw,96px) clamp(40px,6vw,64px)}
+.hero .lead{font-size:clamp(18px,2vw,24px);line-height:1.5;max-width:640px;margin-top:28px;color:var(--texto-2);text-wrap:pretty}
+@media (max-width:920px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* Antes y después, con el formato del carrusel del portfolio */
+.comp{position:relative;min-height:520px;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(22,19,15,.16);isolation:isolate;--x:50%}
+@media (max-width:920px){.comp{min-height:0;aspect-ratio:4/3;max-width:100%}}
+.comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comp .desp{clip-path:inset(0 0 0 var(--x))}
+.comp .raya{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--papel);z-index:2;pointer-events:none}
+.comp .raya::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(22,19,15,.2);display:grid;place-items:center;font-size:20px;color:var(--tinta)}
+.comp .cap{position:absolute;left:24px;bottom:22px;right:24px;z-index:3;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.comp .cap span{padding:8px 15px;border-radius:999px;background:var(--papel);color:var(--tinta);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.comp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0;touch-action:pan-y}
+.comp:focus-within{outline:2px solid var(--tinta);outline-offset:4px}
+.pie{margin-top:14px;font-size:14px;color:var(--gris)}
+.pie a{font-weight:600;color:var(--tinta)}
+.pie a span{color:var(--acento)}
+
+/* Banda punteada, igual que la sección Producto del portfolio */
+.banda{margin:0 20px 20px;border-radius:44px;padding-block:clamp(56px,8vw,96px);background-color:var(--banda);background-image:radial-gradient(rgba(22,19,15,.13) 1px,transparent 1.2px);background-size:22px 22px}
+@media (max-width:560px){.banda{margin:0 10px 10px;border-radius:32px}}
+.prueba{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,2vw,24px);margin-top:clamp(32px,5vw,48px);align-items:start}
+@media (max-width:920px){.prueba{grid-template-columns:minmax(0,1fr)}}
+.cartel{position:sticky;top:110px;border-radius:32px;background:var(--tinta);box-shadow:0 30px 70px rgba(22,19,15,.22);min-height:clamp(150px,24vw,330px);display:flex;align-items:center;justify-content:center;padding:28px 22px;overflow:hidden}
+@media (max-width:920px){.cartel{top:calc(84px + env(safe-area-inset-top,0px));z-index:5;border-radius:24px;padding:18px 14px;min-height:clamp(120px,30vw,220px)}}
+.letras{font-weight:700;letter-spacing:.015em;line-height:1.08;text-align:center;text-transform:uppercase;font-size:var(--t,60px)}
+.pal{display:inline-block;white-space:nowrap}
+.l{color:var(--luz);text-shadow:0 0 .06em rgba(255,214,184,.9),0 0 .28em rgba(218,145,106,.75),0 0 .75em rgba(218,145,106,.4);transition:color .25s,text-shadow .25s}
+.l.off{color:var(--apagada);text-shadow:none}
+.l.falla{animation:falla 4.5s steps(1) infinite}
+.l.cambia{animation:cambia .5s steps(1)}
+@keyframes falla{0%,100%{color:var(--apagada);text-shadow:none}46%{color:var(--luz);text-shadow:0 0 .28em rgba(218,145,106,.75)}48%{color:var(--apagada);text-shadow:none}52%{color:var(--luz)}60%{color:var(--apagada);text-shadow:none}}
+@keyframes cambia{0%,40%,80%{opacity:.25}20%,60%,100%{opacity:1}}
+.panel{background:var(--vidrio);border:1px solid rgba(255,255,255,.7);border-radius:24px;padding:clamp(22px,3vw,32px);box-shadow:0 10px 30px rgba(22,19,15,.05);min-width:0}
+.rot{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);font-weight:600}
+input[type=text]{display:block;width:100%;margin-top:10px;font:inherit;font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em;color:var(--tinta);background:rgba(255,255,255,.7);border:1px solid rgba(22,19,15,.14);border-radius:16px;padding:14px 18px}
+input[type=text]::placeholder{color:#9A938A;font-weight:500}
+input[type=text]:focus{outline:2px solid var(--tinta);outline-offset:2px}
+.nota{font-size:13px;color:var(--gris);margin-top:8px}
+.paso2{margin-top:26px}
+.marcas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.marcas button{font:inherit;font-size:14px;font-weight:500;line-height:1.3;text-align:left;color:var(--texto);background:rgba(255,255,255,.6);border:1px solid rgba(22,19,15,.14);border-radius:999px;padding:10px 16px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.marcas button:hover{border-color:var(--tinta)}
+.marcas button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}
+.res{margin-top:24px;padding-top:22px;border-top:1px solid rgba(22,19,15,.12)}
+.res p{font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.res p:empty{display:none}
+.res .btn{margin-top:16px}
+.res p:empty+.btn{margin-top:0}
+
+/* Casos, con el formato póster del portfolio */
+.casos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,24px);margin-top:clamp(36px,5vw,56px)}
+.fcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(440px,42vw,580px);border-radius:32px;overflow:hidden;background:var(--tinta);color:var(--papel);isolation:isolate;box-shadow:0 30px 70px rgba(22,19,15,.22);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.fcard:hover{color:var(--papel);transform:translateY(-6px);box-shadow:0 40px 90px rgba(22,19,15,.32)}
+.fcard img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.fcard:hover img{transform:scale(1.05)}
+.fcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(14,12,9,.94) 0%,rgba(14,12,9,.78) 34%,rgba(14,12,9,0) 68%)}
+.fcard .pillar{position:absolute;left:22px;top:22px;padding:8px 15px;border-radius:999px;background:var(--papel);color:var(--tinta);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.fcard .txt{padding:28px 28px 30px}
+.fcard .dato{font-size:clamp(44px,5vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.fcard h3{font-weight:700;font-size:clamp(26px,2.6vw,34px);line-height:1.05;letter-spacing:-.025em;margin-top:12px}
+.fcard p{margin-top:12px;font-size:16px;line-height:1.6;color:rgba(244,241,236,.9);text-wrap:pretty}
+.fcard .go{margin-top:18px;font-size:15px;font-weight:600}
+.fcard .go span{color:#F0B08C}
+
+/* Pasos */
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:clamp(32px,5vw,44px);list-style:none;counter-reset:p}
+.pasos li{counter-increment:p;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.75);border-radius:24px;padding:26px 28px;box-shadow:0 10px 30px rgba(22,19,15,.05)}
+.pasos li::before{content:"Paso " counter(p);display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acento-txt);font-weight:600}
+.pasos b{display:block;font-size:clamp(18px,1.8vw,22px);font-weight:700;letter-spacing:-.01em;line-height:1.25;margin-top:12px}
+.equipo{font-size:16px;line-height:1.65;color:var(--gris);margin-top:20px;max-width:560px;border-left:2px solid var(--acento);padding-left:18px;text-wrap:pretty}
+
+footer{background:var(--tinta);color:var(--papel);border-radius:44px;margin:0 20px 24px;padding-block:clamp(48px,7vw,72px)}
+@media (max-width:560px){footer{margin:0 10px 10px;border-radius:32px}}
+footer h2{color:var(--papel);max-width:15ch;margin-top:0}
+footer .btn.primario{background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+footer .btn.primario:hover{background:var(--acento);border-color:var(--acento)}
+footer .btn{background:transparent;color:var(--papel);border-color:rgba(244,241,236,.25)}
+footer .btn:hover{background:var(--papel);color:var(--tinta)}
+footer .datos{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(244,241,236,.14);font-size:14px;color:#B3ACA1}
+footer .datos b{color:var(--papel)}
+footer :focus-visible{outline-color:var(--papel)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}.l.falla{color:var(--apagada);text-shadow:none}.fcard:hover{transform:none}.fcard:hover img{transform:none}}
+</style>
+<!--CUERPO-->
+</head>
+<body>
+<div class="navw">
+  <nav aria-label="Secciones">
+    <a class="logo" href="#top">willia</a>
+    <div class="links"><a href="#prueba">La prueba</a><a href="#trabajos">Trabajos</a><a href="#como">Cómo</a></div>
+    <a class="pill" id="enviar0" href="https://wa.me/5491149356044" target="_blank" rel="noopener">Hablemos</a>
+  </nav>
+</div>
+
+<main>
+<header id="top" class="ancho hero">
+  <div>
+    <div class="ceja"><span>willia</span><span class="raya"></span><span class="gris" id="para">Estudio de marca · Pilar, Buenos Aires</span></div>
+    <h1>Tu empresa ya hizo lo difícil. Falta que se vea.</h1>
+    <p class="lead">Marca, contenido, foto, video y web para empresas que trabajan bien y hoy no se nota.</p>
+    <div class="btns">
+      <a class="btn primario" href="#prueba">Hacer la prueba</a>
+      <a class="btn" href="#trabajos">Ver trabajos</a>
+    </div>
+    <div class="chips"><span>Marca</span><span>Contenido</span><span>Foto y video</span><span>Web</span></div>
+  </div>
+  <div>
+    <div class="comp" id="comp">
+      <img src="img/halcones-antes.webp" alt="La marca anterior de Los Halcones: un halcón gris y el nombre en letra fina" width="1200" height="900">
+      <img class="desp" src="img/halcones-despues.webp" alt="La marca nueva de Los Halcones aplicada en un cartel" width="1200" height="900">
+      <i class="raya"></i>
+      <div class="cap"><span>Antes</span><span>Después</span></div>
+      <input type="range" min="0" max="100" value="50" id="rango" aria-label="Comparar la marca de Los Halcones antes y después">
+    </div>
+    <p class="pie">Herrajes Los Halcones. Arrastrá para comparar. <a href="https://heywillia.github.io/herrajes-los-halcones.html">Ver caso <span>→</span></a></p>
+  </div>
+</header>
+
+<section id="prueba" class="banda">
+  <div class="ancho">
+    <div class="ceja"><span>La prueba</span><span class="raya"></span><span class="gris">Treinta segundos</span></div>
+    <h2>¿Cómo se ve tu empresa hoy?</h2>
+    <p class="bajada">Escribí el nombre y buscala en el celular como si no la conocieras. Cada cosa que marques apaga una parte del cartel.</p>
+    <div class="prueba">
+      <div class="cartel"><div class="letras" id="letras" role="img" aria-label="Cartel luminoso"></div></div>
+      <div class="panel">
+        <label class="rot" for="nombre">1 · El nombre de tu empresa</label>
+        <input type="text" id="nombre" maxlength="26" autocomplete="off" placeholder="Tu empresa" spellcheck="false">
+        <p class="nota">Esta página no guarda lo que escribís.</p>
+        <div class="paso2">
+          <span class="rot" id="pide">2 · Marcá lo que encontrás</span>
+          <div class="marcas" id="marcas" role="group" aria-labelledby="pide"></div>
+        </div>
+        <div class="res" aria-live="polite"><p id="frase"></p><a class="btn primario" id="enviar" href="https://wa.me/5491149356044" target="_blank" rel="noopener">Pedir mi diagnóstico <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trabajos" class="ancho" style="padding-block:clamp(40px,6vw,72px)">
+  <div class="ceja"><span>Trabajos</span><span class="raya"></span><span class="gris">Empresas que ya pasaron por esto</span></div>
+  <h2>Lo que pasa cuando se ve.</h2>
+  <div class="casos">
+    <a class="fcard" href="https://heywillia.github.io/grupo-home-market.html">
+      <img src="img/home-market.webp" alt="Tiradores de muebles sobre una paleta de colores" width="1200" height="800" loading="lazy">
+      <span class="pillar">Contenido</span>
+      <div class="txt"><div class="dato">1.900 → 20 mil</div><h3>Grupo Home Market</h3>
+        <p>Seguidores en cinco años de contenido, foto y video todos los meses, desde 2021.</p><div class="go">Ver caso <span>→</span></div></div>
+    </a>
+    <a class="fcard" href="https://heywillia.github.io/bhassa-toyota.html">
+      <img src="img/bhassa.webp" alt="Sucursal de Bhassa Toyota con tótem y flota rotulada" width="1200" height="800" loading="lazy" style="object-position:62% 50%">
+      <span class="pillar">Marca y espacio físico</span>
+      <div class="txt"><div class="dato">3 sucursales</div><h3>Bhassa Toyota</h3>
+        <p>Una marca nueva que la ciudad siguió reconociendo. Dirección de Guille en pastafro.la, de 2015 a 2024.</p><div class="go">Ver caso <span>→</span></div></div>
+    </a>
+  </div>
+</section>
+
+<section id="como" class="ancho" style="padding-block:clamp(24px,4vw,48px) clamp(64px,9vw,104px)">
+  <div class="ceja"><span>Cómo empieza</span></div>
+  <h2>Primero miramos. Después hablamos.</h2>
+  <ol class="pasos">
+    <li><b>Miramos tu marca como la ve un cliente.</b></li>
+    <li><b>Te mandamos por escrito lo que vimos.</b></li>
+    <li><b>Si coincide con lo que ves vos, nos juntamos.</b></li>
+  </ol>
+  <p class="equipo">Dirige Guille, con más de diez años en marcas. Trabaja con un equipo de diseño, redes, foto, video y web. Hablás siempre con la misma persona.</p>
+</section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <h2>¿Vemos cómo se ve la tuya?</h2>
+    <div class="btns">
+      <a class="btn primario" id="enviar2" href="https://wa.me/5491149356044" target="_blank" rel="noopener">Pedir mi diagnóstico <span aria-hidden="true">→</span></a>
+      <a class="btn" href="https://heywillia.github.io/">Ver más trabajos</a>
+    </div>
+    <div class="datos"><span><b>willia</b> · Estudio de marca</span><span>WhatsApp +54 9 11 4935 6044</span><span>Pilar, Buenos Aires</span></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var OPC=[
+    ['La última publicación es vieja','la última publicación es vieja'],
+    ['La web no se lee bien en el celular','la web no se lee bien en el celular'],
+    ['El logo cambia según dónde lo mires','el logo cambia según dónde lo mires'],
+    ['Las fotos no muestran lo que hacemos','las fotos no muestran lo que hacemos'],
+    ['Nuestra historia no está en ningún lado','nuestra historia no está en ningún lado']
+  ];
+  var $=function(i){return document.getElementById(i)}, marcadas=[], nada=false, toco=false, previas=[];
+  var nombre=$('nombre'), letras=$('letras'), caja=letras.parentNode;
+
+  function orden(n){var a=[],i;for(i=0;i<n;i++)a.push(i);return a.sort(function(x,y){return (x*7+3)%11-(y*7+3)%11||x-y})}
+  function pintar(){
+    var t=nombre.value.trim()||'Tu empresa', visibles=Array.from(t).filter(function(c){return c!==' '}).length;
+    var k=Math.round(visibles*marcadas.length/OPC.length); if(marcadas.length&&!k) k=1;
+    var apagadas=orden(visibles).slice(0,k), demo=!toco&&!nombre.value, idx=-1, ahora=[], pal;
+    letras.textContent='';
+    t.split(/\s+/).forEach(function(p,n){
+      if(n) letras.appendChild(document.createTextNode(' '));
+      pal=document.createElement('span'); pal.className='pal';
+      Array.from(p).forEach(function(c){
+        idx++; var s=document.createElement('span'), off=apagadas.indexOf(idx)>-1; ahora[idx]=off;
+        s.textContent=c; s.className='l'+(off?' off':'')+(demo&&(idx===4||idx===7)?' falla':'')+(previas.length===visibles&&previas[idx]!==off?' cambia':'');
+        pal.appendChild(s);
+      });
+      letras.appendChild(pal);
+    });
+    previas=[]; for(var i=0;i<visibles;i++) previas[i]=ahora[i]||false;
+    letras.setAttribute('aria-label','Cartel de '+t+': '+(visibles-k)+' de '+visibles+' letras encendidas');
+    medir(); texto();
+  }
+  function medir(){
+    var ancho=caja.clientWidth-48, t=Math.min(130,ancho/4.2), w=0;
+    letras.style.setProperty('--t',t+'px');
+    letras.querySelectorAll('.pal').forEach(function(p){w=Math.max(w,p.offsetWidth)});
+    if(w>ancho) letras.style.setProperty('--t',(t*ancho/w)+'px');
+  }
+  function texto(){
+    var n=marcadas.length, quien=nombre.value.trim(), f='';
+    if(nada) f='Entonces se ve bien. Por ahora no nos necesitás.';
+    else if(n>=5) f='Hoy, el que no los conoce pasa de largo.';
+    else if(n>=3) f='Hacen más de lo que se ve.';
+    else if(n) f='Con poco se vuelve a prender.';
+    $('frase').textContent=f;
+    var m='Hola Guille'+(quien?', soy de '+quien:'')+'. ';
+    if(n) m+='Hice la prueba del cartel y marqué: '+marcadas.map(function(i){return OPC[i][1]}).join('; ')+'. ';
+    m+='Me interesa el diagnóstico.';
+    var u='https://wa.me/5491149356044?text='+encodeURIComponent(m);
+    $('enviar').href=u; $('enviar2').href=u; $('enviar').hidden=nada;
+  }
+  function boton(t,fn){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=function(){toco=true;fn();estado();pintar()};$('marcas').appendChild(b);return b}
+  var bs=OPC.map(function(o,i){return boton(o[0],function(){nada=false;var p=marcadas.indexOf(i);p>-1?marcadas.splice(p,1):marcadas.push(i);marcadas.sort()})});
+  var bn=boton('Nada de esto',function(){nada=!nada;if(nada)marcadas=[]});
+  function estado(){bs.forEach(function(b,i){b.setAttribute('aria-pressed',marcadas.indexOf(i)>-1)});bn.setAttribute('aria-pressed',nada)}
+
+  // Un link como /estudio/#Gromanti abre con el nombre ya escrito.
+  var secciones=['top','prueba','trabajos','como'];
+  function delLink(){try{var h=decodeURIComponent(location.hash.slice(1)).replace(/[-_+]/g,' ').trim();
+    if(h&&secciones.indexOf(h)<0&&!/[^\p{L}\p{N} .&']/u.test(h)){nombre.value=h.slice(0,26);$('para').textContent='Para '+nombre.value}}catch(e){}}
+  delLink(); addEventListener('hashchange',function(){delLink();pintar()});
+  nombre.addEventListener('input',pintar); addEventListener('resize',medir); pintar();
+  $('rango').addEventListener('input',function(){$('comp').style.setProperty('--x',this.value+'%')});
+})();
+</script>
+</body>
+</html>
